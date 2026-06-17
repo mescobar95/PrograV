@@ -1,0 +1,177 @@
+﻿@model ProgramacionV.Models.UsuarioViewModel
+@using Microsoft.AspNetCore.Http
+
+@{
+    ViewData["Title"] = "Alta de Usuario";
+
+    var usuarioInsertado = Context.Session.GetString("UsuarioInsertado");
+
+    if (!string.IsNullOrEmpty(usuarioInsertado))
+    {
+        Context.Session.Remove("UsuarioInsertado");
+    }
+}
+
+<style>
+    .create-page {
+        min-height: calc(100vh - 110px);
+        background: #0f2535;
+        padding: 45px;
+        box-sizing: border-box;
+        color: white;
+    }
+
+    .create-title {
+        font-size: 30px;
+        font-weight: 600;
+        margin-bottom: 28px;
+        color: #ffffff;
+    }
+
+    .form-card {
+        width: 430px;
+        background: #263746;
+        border: 1px solid #5a6a78;
+        border-radius: 8px;
+        padding: 28px;
+        box-shadow: 0 4px 14px rgba(0,0,0,.35);
+    }
+
+        .form-card h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #ffffff;
+        }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 7px;
+        font-weight: 600;
+        color: #d8e6f3;
+        font-size: 15px;
+    }
+
+    .form-control-custom {
+        width: 100%;
+        padding: 11px 12px;
+        box-sizing: border-box;
+        border: 1px solid #5a6a78;
+        border-radius: 5px;
+        background: #1d2c3a;
+        color: white;
+        outline: none;
+        font-size: 15px;
+    }
+
+        .form-control-custom::placeholder {
+            color: #9fb3c5;
+        }
+
+        .form-control-custom:focus {
+            border-color: #7cc7ff;
+            box-shadow: 0 0 0 2px rgba(124, 199, 255, .25);
+        }
+
+    .btn-save {
+        width: 100%;
+        padding: 11px;
+        background-color: #0a6ed1;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+        margin-top: 8px;
+        transition: .2s;
+    }
+
+        .btn-save:hover {
+            background-color: #0854a0;
+        }
+
+    .btn-back {
+        display: inline-block;
+        margin-top: 14px;
+        color: #7cc7ff;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+        .btn-back:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+    .mensaje-error {
+        color: #ffb3b3;
+        font-size: 13px;
+        margin-top: 5px;
+        display: block;
+    }
+
+    .mensaje-ok {
+        background-color: #1f7a3a;
+        color: white;
+        padding: 12px;
+        border-radius: 5px;
+        margin-bottom: 18px;
+        font-size: 14px;
+        font-weight: 600;
+        border: 1px solid #45b36b;
+    }
+
+    @@media (max-width: 600px) {
+        .create-page {
+            padding: 25px 18px;
+        }
+
+        .form-card {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="create-page">
+
+    <h1 class="create-title">ABM Usuarios</h1>
+
+    <div class="form-card">
+        <h2>Alta de Usuario</h2>
+
+        @if (!string.IsNullOrEmpty(usuarioInsertado))
+        {
+            <div class="mensaje-ok">
+                El usuario @usuarioInsertado se dio de alta correctamente.
+            </div>
+        }
+
+        @using (Html.BeginForm("Create", "Usuario", FormMethod.Post))
+        {
+            <div class="form-group">
+                @Html.LabelFor(model => model.UserName, "Nombre de usuario", new { @class = "form-label" })
+                @Html.TextBoxFor(model => model.UserName, new { @class = "form-control-custom", @placeholder = "Ingrese el usuario" })
+                @Html.ValidationMessageFor(model => model.UserName, "", new { @class = "mensaje-error" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Password, "Contraseña", new { @class = "form-label" })
+                @Html.PasswordFor(model => model.Password, new { @class = "form-control-custom", @placeholder = "Ingrese la contraseña" })
+                @Html.ValidationMessageFor(model => model.Password, "", new { @class = "mensaje-error" })
+            </div>
+
+            <button type="submit" class="btn-save">Guardar Usuario</button>
+
+            <a class="btn-back" asp-controller="Home" asp-action="Index">
+                Volver a inicio
+            </a>
+        }
+
+    </div>
+
+</div>

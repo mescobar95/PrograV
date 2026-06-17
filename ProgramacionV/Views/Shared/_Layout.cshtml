@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ProgramacionV</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ProgramacionV.styles.css" asp-append-version="true" />
+
+    <style>
+            body {
+                margin: 0;
+                background: #0f2535;
+                font-family: "Segoe UI", Arial, sans-serif;
+                color: white;
+            }
+
+            .sap-navbar {
+                background: #263746;
+                height: 62px;
+                border-bottom: 1px solid #3f5364;
+                box-shadow: 0 2px 8px rgba(0,0,0,.35);
+            }
+
+            .sap-brand {
+                color: white !important;
+                font-size: 22px;
+                font-weight: 600;
+            }
+
+            .sap-nav-link {
+                color: #d8e6f3 !important;
+                font-size: 16px;
+                margin-left: 12px;
+            }
+
+                .sap-nav-link:hover {
+                    color: #7cc7ff !important;
+                }
+
+            .sap-user-area {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .sap-user-name {
+                color: #d8e6f3;
+                font-size: 15px;
+                font-weight: 500;
+            }
+
+            .sap-avatar {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: #65c5f3;
+                color: #16324a;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                font-size: 15px;
+            }
+
+            .main-container {
+                max-width: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .footer {
+                background: #263746;
+                color: #d8e6f3 !important;
+                border-top: 1px solid #3f5364 !important;
+                height: 38px;
+                line-height: 38px;
+                padding: 0;
+                font-size: 13px;
+                position: static !important;
+            }
+
+                .footer .container-fluid {
+                    height: 38px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                .footer a {
+                    color: #7cc7ff;
+                    text-decoration: none;
+                }
+
+                    .footer a:hover {
+                        text-decoration: underline;
+                    }
+
+            .navbar-toggler {
+                border-color: #7cc7ff;
+            }
+
+            .navbar-toggler-icon {
+                filter: invert(1);
+            }
+    </style>
+</head>
+
+<body>
+    @{
+        var nombreUsuario = User?.Identity?.IsAuthenticated == true
+            ? User.Identity.Name
+            : "Invitado";
+
+        var iniciales = "IN";
+
+        if (!string.IsNullOrWhiteSpace(nombreUsuario) && nombreUsuario != "Invitado")
+        {
+            var partes = nombreUsuario.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+            if (partes.Length >= 2)
+            {
+                iniciales = (partes[0][0].ToString() + partes[1][0].ToString()).ToUpper();
+            }
+            else
+            {
+                iniciales = nombreUsuario.Length >= 2
+                    ? nombreUsuario.Substring(0, 2).ToUpper()
+                    : nombreUsuario.Substring(0, 1).ToUpper();
+            }
+        }
+    }
+
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm sap-navbar">
+            <div class="container-fluid px-4">
+
+                <a class="navbar-brand sap-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    ProgramacionV
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link sap-nav-link" asp-area="" asp-controller="Home" asp-action="Index">
+                                Página de inicio
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="sap-user-area">
+                        <span class="sap-user-name">@nombreUsuario</span>
+                        <div class="sap-avatar">
+                            @iniciales
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid main-container">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer text-center">
+        <div class="container-fluid">
+            &copy; 2026 - ProgramacionV
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

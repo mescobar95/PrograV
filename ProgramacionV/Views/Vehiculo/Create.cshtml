@@ -1,0 +1,65 @@
+@model ProgramacionV.Models.VehiculoViewModel
+
+@{
+    ViewData["Title"] = "Crear Vehículo";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Crear vehículo</h4>
+        </div>
+
+        <div class="card-body">
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">@ViewBag.Error</div>
+            }
+
+            <form asp-controller="Vehiculo" asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label asp-for="Marca" class="form-label">Marca</label>
+                    <input asp-for="Marca" class="form-control" placeholder="Ej: Toyota" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Modelo" class="form-label">Modelo</label>
+                    <input asp-for="Modelo" class="form-control" placeholder="Ej: Corolla" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Patente" class="form-label">Patente</label>
+                    <input asp-for="Patente" class="form-control" placeholder="Ej: AB123CD" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Anio" class="form-label">Año</label>
+                    <input asp-for="Anio" type="number" class="form-control" placeholder="Ej: 2022" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Color" class="form-label">Color</label>
+                    <input asp-for="Color" class="form-control" placeholder="Ej: Blanco" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Estado" class="form-label">Estado</label>
+                    <select asp-for="Estado" class="form-select">
+                        <option value="Activo">Activo</option>
+                        <option value="En mantenimiento">En mantenimiento</option>
+                        <option value="Inactivo">Inactivo</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-success">Guardar</button>
+                <a asp-controller="Vehiculo" asp-action="Index" class="btn btn-secondary">Volver</a>
+            </form>
+
+        </div>
+    </div>
+
+</div>

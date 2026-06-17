@@ -1,0 +1,66 @@
+﻿@model List<ProgramacionV.Models.UsuarioViewModel>
+
+@{
+    ViewData["Title"] = "Lista de Usuarios";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Lista de Usuarios</h4>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-striped table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th style="width: 100px;">Id</th>
+                        <th>Usuario</th>
+                        <th>Contraseña</th>
+                        <th style="width: 120px;">Borrado</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        foreach (var usuario in Model)
+                        {
+                            <tr>
+                                <td>@usuario.Id</td>
+                                <td>@usuario.UserName</td>
+                                <td>@usuario.Password</td>
+                                <td>
+                                    @if (usuario.Borrado)
+                                    {
+                                        <span class="badge bg-danger">Sí</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">No</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center">
+                                No hay usuarios cargados.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
+                Volver
+            </a>
+
+        </div>
+    </div>
+
+</div>

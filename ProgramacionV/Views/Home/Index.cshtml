@@ -1,0 +1,155 @@
+﻿@{
+    ViewData["Title"] = "ABM Usuarios";
+
+}
+
+<style>
+    body {
+        margin: 0;
+        background: #0f2535;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: white;
+    }
+
+    .home-container {
+        min-height: 100vh;
+        background: #0f2535;
+        padding: 35px 45px;
+        box-sizing: border-box;
+    }
+
+    .page-title {
+        font-size: 30px;
+        font-weight: 600;
+        margin-bottom: 28px;
+        color: #ffffff;
+    }
+
+    .section-title {
+        font-size: 30px;
+        font-weight: 600;
+        margin-top: 55px;
+        margin-bottom: 28px;
+        color: #ffffff;
+    }
+
+    .tile-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 260px);
+        gap: 18px;
+    }
+
+    .tile {
+        height: 180px;
+        background: #263746;
+        border: 1px solid #5a6a78;
+        border-radius: 7px;
+        padding: 24px 22px;
+        box-sizing: border-box;
+        text-decoration: none;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        transition: 0.2s ease-in-out;
+    }
+
+        .tile:hover {
+            border-color: #7cc7ff;
+            box-shadow: 0 0 0 1px #7cc7ff;
+            transform: translateY(-2px);
+            color: white;
+            text-decoration: none;
+        }
+
+    .tile-icon {
+        font-size: 42px;
+        margin-bottom: 35px;
+        line-height: 1;
+    }
+
+    .tile-title {
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    @@media (max-width: 900px) {
+        .tile-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .tile {
+            width: 100%;
+            height: 150px;
+        }
+    }
+</style>
+
+<div class="home-container">
+
+    <h1 class="page-title">ABM Usuarios</h1>
+
+    <div class="tile-grid">
+
+        <a class="tile" asp-controller="Usuario" asp-action="VisualizarUsuario">
+            <div class="tile-icon">👤</div>
+            <div class="tile-title">Usuarios</div>
+        </a>
+
+        <a class="tile" asp-controller="Usuario" asp-action="Create">
+            <div class="tile-icon">📝</div>
+            <div class="tile-title">Crear usuario</div>
+        </a>
+
+        <a class="tile" asp-controller="Usuario" asp-action="ModificarUsuario">
+            <div class="tile-icon">✏️</div>
+            <div class="tile-title">Modificar usuario</div>
+        </a>
+
+    </div>
+
+    <h1 class="section-title">ABM de Roles</h1>
+
+    <div class="tile-grid">
+
+        <a class="tile" asp-controller="Rol" asp-action="Index">
+            <div class="tile-icon">📋</div>
+            <div class="tile-title">Lista Roles</div>
+        </a>
+
+        <a class="tile" asp-controller="Rol" asp-action="Create">
+            <div class="tile-icon">📝</div>
+            <div class="tile-title">Crear Rol</div>
+        </a>
+
+        <a class="tile" asp-controller="Rol" asp-action="Modify">
+            <div class="tile-icon">✏️</div>
+            <div class="tile-title">Modificar Rol</div>
+        </a>
+
+    </div>
+
+
+    <h1 class="section-title">ABM de Vehículos</h1>
+
+    <div class="tile-grid">
+
+        <a class="tile" asp-controller="Vehiculo" asp-action="Index">
+            <div class="tile-icon">🚗</div>
+            <div class="tile-title">Lista Vehículos</div>
+        </a>
+
+        <a class="tile" asp-controller="Vehiculo" asp-action="Create">
+            <div class="tile-icon">📝</div>
+            <div class="tile-title">Crear vehículo</div>
+        </a>
+
+        <a class="tile" asp-controller="Vehiculo" asp-action="Modify">
+            <div class="tile-icon">✏️</div>
+            <div class="tile-title">Modificar vehículo</div>
+        </a>
+
+    </div>
+
+</div>

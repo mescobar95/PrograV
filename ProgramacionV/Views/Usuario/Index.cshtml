@@ -1,0 +1,145 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@{
+    Layout = null;
+}
+
+@model ProgramacionV.Models.UsuarioViewModel;
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+
+            body {
+                margin: 0;
+                padding: 0;
+                height: 100vh;
+                background: linear-gradient(135deg, #0f172a, #1e293b);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-family: 'Segoe UI', sans-serif;
+            }
+
+            .login-card {
+                width: 100%;
+                max-width: 400px;
+                background-color: #111827;
+                padding: 40px;
+                border-radius: 20px;
+                box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            }
+
+            .login-title {
+                color: white;
+                text-align: center;
+                font-size: 32px;
+                font-weight: bold;
+                margin-bottom: 30px;
+            }
+
+            .form-label {
+                color: #cbd5e1;
+                margin-bottom: 8px;
+            }
+
+            .form-control {
+                background-color: #1e293b;
+                border: 1px solid #334155;
+                color: white;
+                height: 45px;
+                border-radius: 10px;
+            }
+
+                .form-control::placeholder {
+                    color: #94a3b8;
+                }
+
+                .form-control:focus {
+                    background-color: #1e293b;
+                    color: white;
+                    border-color: #3b82f6;
+                    box-shadow: 0 0 10px rgba(59,130,246,.5);
+                }
+
+            .btn-login {
+                width: 100%;
+                height: 45px;
+                border: none;
+                border-radius: 10px;
+                background: linear-gradient(90deg, #2563eb, #3b82f6);
+                font-weight: bold;
+                transition: 0.3s;
+            }
+
+                .btn-login:hover {
+                    transform: scale(1.02);
+                    background: linear-gradient(90deg, #1d4ed8, #2563eb);
+                }
+
+            .footer-text {
+                text-align: center;
+                color: #94a3b8;
+                margin-top: 20px;
+                font-size: 14px;
+            }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="login-title">
+            Iniciar Sesión
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger text-center mb-4">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form asp-controller="Usuario" asp-action="Index" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Usuario</label>
+                <input asp-for="UserName"
+                       class="form-control"
+                       placeholder="Ingrese usuario" />
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Contraseña</label>
+                <input asp-for="Password"
+                       type="password"
+                       class="form-control"
+                       placeholder="Ingrese contraseña" />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-login">
+                Ingresar
+            </button>
+
+        </form>
+
+        <div class="footer-text">
+            Sistema de Gestión
+        </div>
+
+    </div>
+
+</body>
+</html>

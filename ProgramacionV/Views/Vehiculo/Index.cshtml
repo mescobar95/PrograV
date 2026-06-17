@@ -1,0 +1,106 @@
+@model List<ProgramacionV.Models.VehiculoViewModel>
+
+@{
+    ViewData["Title"] = "ABM Vehículos";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">ABM de Vehículos</h4>
+            <a asp-controller="Vehiculo" asp-action="Create" class="btn btn-light btn-sm">Nuevo vehículo</a>
+        </div>
+
+        <div class="card-body">
+
+            @if (TempData["Mensaje"] != null)
+            {
+                <div class="alert alert-success">@TempData["Mensaje"]</div>
+            }
+
+            <form asp-controller="Vehiculo" asp-action="Index" method="get" class="row g-2 mb-3">
+                <div class="col-md-10">
+                    <input type="text" name="buscar" value="@ViewBag.Buscar" class="form-control"
+                           placeholder="Buscar por marca, modelo, patente, año, color o estado" />
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                </div>
+            </form>
+
+            <table class="table table-striped table-bordered table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Id</th>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Patente</th>
+                        <th>Año</th>
+                        <th>Color</th>
+                        <th>Estado</th>
+                        <th style="width: 190px;">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        foreach (var vehiculo in Model)
+                        {
+                            <tr>
+                                <td>@vehiculo.Id</td>
+                                <td>@vehiculo.Marca</td>
+                                <td>@vehiculo.Modelo</td>
+                                <td>@vehiculo.Patente</td>
+                                <td>@vehiculo.Anio</td>
+                                <td>@vehiculo.Color</td>
+                                <td>
+                                    @if (vehiculo.Estado == "Activo")
+                                    {
+                                        <span class="badge bg-success">Activo</span>
+                                    }
+                                    else if (vehiculo.Estado == "En mantenimiento")
+                                    {
+                                        <span class="badge bg-warning text-dark">En mantenimiento</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">@vehiculo.Estado</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a asp-controller="Vehiculo" asp-action="ModifyForm" asp-route-id="@vehiculo.Id"
+                                       class="btn btn-warning btn-sm">Editar</a>
+
+                                    <form asp-controller="Vehiculo" asp-action="Delete" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@vehiculo.Id" />
+                                        <button type="submit" class="btn btn-danger btn-sm"
+                                                onclick="return confirm('¿Seguro que desea eliminar este vehículo?');">
+                                            Eliminar
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center">
+                                No hay vehículos cargados.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
+                Volver
+            </a>
+
+        </div>
+    </div>
+
+</div>
