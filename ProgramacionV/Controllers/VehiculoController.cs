@@ -140,6 +140,19 @@ namespace ProgramacionV.Controllers
             {
                 sqlConnection.Open();
 
+                // Verificar si la patente ya existe
+                string checkQuery = "SELECT COUNT(*) FROM Vehiculos WHERE Patente = @Patente AND Borrado = 0";
+                using (SqlCommand checkCmd = new SqlCommand(checkQuery, sqlConnection))
+                {
+                    checkCmd.Parameters.AddWithValue("@Patente", model.Patente.ToUpper());
+                    int existe = (int)checkCmd.ExecuteScalar();
+                    if (existe > 0)
+                    {
+                        ViewBag.Error = "La patente ya se encuentra registrada en el sistema.";
+                        return View(model);
+                    }
+                }
+
                 string query = @"
                     INSERT INTO Vehiculos (Marca, Modelo, Patente, Anio, Color, Estado, Borrado)
                     VALUES (@Marca, @Modelo, @Patente, @Anio, @Color, @Estado, 0)";
@@ -315,6 +328,20 @@ namespace ProgramacionV.Controllers
             using (SqlConnection sqlConnection = new SqlConnection(connectionString))
             {
                 sqlConnection.Open();
+
+                // Verificar si la patente ya pertenece a otro vehículo activo
+                string checkQuery = "SELECT COUNT(*) FROM Vehiculos WHERE Patente = @Patente AND Id <> @Id AND Borrado = 0";
+                using (SqlCommand checkCmd = new SqlCommand(checkQuery, sqlConnection))
+                {
+                    checkCmd.Parameters.AddWithValue("@Patente", model.Patente.ToUpper());
+                    checkCmd.Parameters.AddWithValue("@Id", model.Id);
+                    int existe = (int)checkCmd.ExecuteScalar();
+                    if (existe > 0)
+                    {
+                        ViewBag.Error = "No se puede actualizar: La patente ya pertenece a otro vehículo.";
+                        return View(model);
+                    }
+                }
 
                 string query = @"
                     UPDATE Vehiculos

@@ -20,6 +20,18 @@
                 </div>
             }
 
+            @{
+                // Lógica para determinar el origen y configurar el botón Volver dinámicamente
+                string referer = Context.Request.Headers["Referer"].ToString();
+                string urlVolver = Url.Action("Index", "Home"); // Por defecto va al menú principal
+
+                if (!string.IsNullOrEmpty(referer) && referer.Contains("/Rol", StringComparison.OrdinalIgnoreCase))
+                {
+                    // Si viene de alguna pantalla del módulo de Roles (ej: la lista), vuelve allí
+                    urlVolver = Url.Action("Index", "Rol");
+                }
+            }
+
             <form asp-controller="Rol" asp-action="Create" method="post">
                 @Html.AntiForgeryToken()
 
@@ -33,7 +45,7 @@
                         Guardar
                     </button>
 
-                    <a asp-controller="Rol" asp-action="Index" class="btn btn-secondary">
+                    <a href="@urlVolver" class="btn btn-secondary">
                         Volver
                     </a>
                 </div>

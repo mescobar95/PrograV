@@ -67,6 +67,11 @@
                 font-size: 15px;
             }
 
+            .sap-dropdown-item:hover {
+                background-color: #3f5364 !important;
+                color: #7cc7ff !important;
+            }
+
             .main-container {
                 max-width: none;
                 padding: 0;
@@ -112,13 +117,17 @@
 
 <body>
     @{
-        var nombreUsuario = User?.Identity?.IsAuthenticated == true
-            ? User.Identity.Name
-            : "Invitado";
+        // Obtener el nombre del usuario desde la sesión
+        var nombreUsuario = Context.Session.GetString("UsuarioLogueado");
+        
+        if (string.IsNullOrWhiteSpace(nombreUsuario))
+        {
+            nombreUsuario = "Invitado";
+        }
 
         var iniciales = "IN";
 
-        if (!string.IsNullOrWhiteSpace(nombreUsuario) && nombreUsuario != "Invitado")
+        if (nombreUsuario != "Invitado")
         {
             var partes = nombreUsuario.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
@@ -158,11 +167,29 @@
                         </li>
                     </ul>
 
-                    <div class="sap-user-area">
+                    <div class="sap-user-area dropdown">
                         <span class="sap-user-name">@nombreUsuario</span>
-                        <div class="sap-avatar">
+                        <div class="sap-avatar" id="userMenuDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
                             @iniciales
                         </div>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuDropdown" style="background-color: #263746; border: 1px solid #3f5364;">
+                            @if(nombreUsuario != "Invitado")
+                            {
+                                <li>
+                                    <a class="dropdown-item text-white sap-dropdown-item" asp-controller="Usuario" asp-action="Logout" style="font-size: 14px;">
+                                        🚪 Cerrar sesión
+                                    </a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li>
+                                    <a class="dropdown-item text-white sap-dropdown-item" asp-controller="Usuario" asp-action="Index" style="font-size: 14px;">
+                                        🔑 Iniciar sesión
+                                    </a>
+                                </li>
+                            }
+                        </ul>
                     </div>
 
                 </div>

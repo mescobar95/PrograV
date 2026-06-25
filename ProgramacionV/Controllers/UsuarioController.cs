@@ -32,18 +32,31 @@ namespace ProgramacionV.Controllers
             {
                 sqlConnection.Open();
 
-                string query = "SELECT Contrasena FROM Usuarios WHERE Usuario = @Usuario AND Borrado = 0";
+                string query = "SELECT Contrasena, Borrado FROM Usuarios WHERE Usuario = @Usuario";
 
                 using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
                 {
                     cmd.Parameters.AddWithValue("@Usuario", model.UserName);
 
-                    string storedHash = cmd.ExecuteScalar() as string;
-
-                    if (storedHash != null && BCrypt.Net.BCrypt.Verify(model.Password, storedHash))
+                    using (SqlDataReader reader = cmd.ExecuteReader())
                     {
-                        HttpContext.Session.SetString("UsuarioLogueado", model.UserName);
-                        return RedirectToAction("Index", "Home");
+                        if (reader.Read())
+                        {
+                            bool borrado = Convert.ToBoolean(reader["Borrado"]);
+                            if (borrado)
+                            {
+                                ViewBag.Error = "El usuario se encuentra inactivo.";
+                                return View(model);
+                            }
+
+                            string storedHash = reader["Contrasena"].ToString();
+
+                            if (BCrypt.Net.BCrypt.Verify(model.Password, storedHash))
+                            {
+                                HttpContext.Session.SetString("UsuarioLogueado", model.UserName);
+                                return RedirectToAction("Index", "Home");
+                            }
+                        }
                     }
                 }
             }
@@ -273,27 +286,34 @@ namespace ProgramacionV.Controllers
                 return View(model);
             }
 
-            if (string.IsNullOrWhiteSpace(model.Password))
-            {
-                ViewBag.Error = "Debe ingresar una nueva contraseña.";
-                return View(model);
-            }
-
-            string passwordCrypt = BCrypt.Net.BCrypt.HashPassword(model.Password);
-
             string connectionString = _configuration.GetConnectionString("MiBaseLocal");
 
             using (SqlConnection sqlConnection = new SqlConnection(connectionString))
             {
                 sqlConnection.Open();
 
-                string query = "UPDATE Usuarios SET Usuario = @Usuario, Contrasena = @Contrasena WHERE Id = @Id";
+                string query;
+                bool cambiarContrasena = !string.IsNullOrWhiteSpace(model.Password);
+
+                if (cambiarContrasena)
+                {
+                    query = "UPDATE Usuarios SET Usuario = @Usuario, Contrasena = @Contrasena WHERE Id = @Id";
+                }
+                else
+                {
+                    query = "UPDATE Usuarios SET Usuario = @Usuario WHERE Id = @Id";
+                }
 
                 using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
                 {
                     cmd.Parameters.AddWithValue("@Id", model.Id);
                     cmd.Parameters.AddWithValue("@Usuario", model.UserName);
-                    cmd.Parameters.AddWithValue("@Contrasena", passwordCrypt);
+
+                    if (cambiarContrasena)
+                    {
+                        string passwordCrypt = BCrypt.Net.BCrypt.HashPassword(model.Password);
+                        cmd.Parameters.AddWithValue("@Contrasena", passwordCrypt);
+                    }
 
                     cmd.ExecuteNonQuery();
                 }
@@ -325,6 +345,14 @@ namespace ProgramacionV.Controllers
 
             TempData["Mensaje"] = "Usuario eliminado correctamente.";
             return RedirectToAction(nameof(ModificarUsuario));
+        }
+
+        // GET: Usuario/Logout
+        [HttpGet]
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Clear();
+            return RedirectToAction("Index");
         }
     }
 }
